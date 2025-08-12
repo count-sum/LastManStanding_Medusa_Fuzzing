@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import {Test, console2} from "forge-std/Test.sol";
 import {Game} from "../src/Game.sol";
 
-contract GameTest is Test {
+contract GameInv is Test {
     Game public game;
 
     address public deployer;
@@ -33,12 +33,7 @@ contract GameTest is Test {
         vm.deal(maliciousActor, 10 ether);
 
         vm.startPrank(deployer);
-        game = new Game( 
-            INITIAL_CLAIM_FEE,
-            GRACE_PERIOD,
-            FEE_INCREASE_PERCENTAGE,
-            PLATFORM_FEE_PERCENTAGE
-        );
+        game = new Game(INITIAL_CLAIM_FEE, GRACE_PERIOD, FEE_INCREASE_PERCENTAGE, PLATFORM_FEE_PERCENTAGE);
         vm.stopPrank();
     }
 

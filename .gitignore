@@ -9,6 +9,8 @@ out/
 
 # Docs
 docs/
+crytic-export/
+corpus/
 
 # Dotenv file
 .env
